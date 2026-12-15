@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NgoThanhSon_Ngay6.Models;
@@ -48,7 +47,7 @@ public class GenresController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Genres")] Genre genre)
+    public async Task<IActionResult> Create([Bind("Id,Name")] Genre genre)
     {
         if (ModelState.IsValid)
         {
@@ -80,7 +79,7 @@ public class GenresController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Genres")] Genre genre)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name")] Genre genre)
     {
         if (id != genre.Id)
         {

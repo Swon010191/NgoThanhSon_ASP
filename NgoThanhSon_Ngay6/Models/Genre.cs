@@ -1,15 +1,14 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace NgoThanhSon_Ngay6.Models
+namespace NgoThanhSon_Ngay6.Models;
+
+public class Genre
 {
-    public class Genre
-    {
-        [Key]
-        public int Id { get; set; }
+    [Key]
+    public int Id { get; set; }
 
-        public string Name { get; set; }
-        //Nav
-        public List<Genre> Genres { get; set; }
+    [Required]
+    public string Name { get; set; } = string.Empty;
 
-    }
+    public ICollection<Movie> Movies { get; set; } = new List<Movie>();
 }
